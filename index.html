@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard Produksi Video Informatika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f4f5f3;
+        --surface: #ffffff;
+        --surface-2: #eceee9;
+        --ink: #1c2420;
+        --ink-2: #4c5750;
+        --ink-3: #77837b;
+        --line: #d9ddd6;
+        --accent: #0e6b4f;
+        --accent-soft: #e2efe9;
+        --amber: #b45309;
+        --amber-soft: #fbf0dd;
+        --red: #b3372c;
+        --red-soft: #fbeae8;
+        --stage-ide: #64748b;
+        --stage-naskah: #2563eb;
+        --stage-narasi: #0e7490;
+        --stage-video: #c2410c;
+        --stage-publish: #15803d;
+        --shadow: 0 1px 2px rgba(20, 30, 25, .06), 0 4px 14px rgba(20, 30, 25, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121614;
+          --surface: #1b201d;
+          --surface-2: #242a26;
+          --ink: #e8ede9;
+          --ink-2: #aab6ae;
+          --ink-3: #7d8a81;
+          --line: #333b36;
+          --accent: #3fbf97;
+          --accent-soft: #17352b;
+          --amber: #e8a04c;
+          --amber-soft: #3a2c14;
+          --red: #e8837a;
+          --red-soft: #3d201d;
+          --stage-ide: #94a3b8;
+          --stage-naskah: #7aa5f8;
+          --stage-narasi: #4cc3dd;
+          --stage-video: #f08a4b;
+          --stage-publish: #4ade80;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Header ---------- */
+      header.top { margin-bottom: 26px; }
+      header.top h1 {
+        font-size: clamp(26px, 4.5vw, 38px);
+        line-height: 1.15;
+        margin: 0 0 8px;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+      }
+      header.top p.sub { margin: 0 0 14px; color: var(--ink-2); font-size: 16px; max-width: 640px; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .meta-chip {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 12px; font-size: 13px; color: var(--ink-2); font-weight: 500;
+      }
+      .meta-chip strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- KPI ---------- */
+      .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+      .kpi {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .kpi .num { font-family: "IBM Plex Mono", monospace; font-size: 32px; font-weight: 600; line-height: 1.1; }
+      .kpi .lbl { font-size: 13px; color: var(--ink-2); margin-top: 4px; font-weight: 500; }
+      .kpi.accent .num { color: var(--accent); }
+
+      .progress-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px; box-shadow: var(--shadow); margin-bottom: 26px;
+      }
+      .progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .progress-head h2 { font-size: 16px; margin: 0; font-weight: 600; }
+      .progress-head .pct { font-family: "IBM Plex Mono", monospace; font-size: 22px; font-weight: 600; color: var(--accent); }
+      .bar { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .bar > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width .5s ease; }
+      .progress-note { font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; }
+
+      /* ---------- Pipeline ---------- */
+      section h2.sec-title { font-size: 19px; margin: 30px 0 4px; font-weight: 700; letter-spacing: -0.01em; }
+      section p.sec-sub { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; }
+      .pipeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .stage {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 14px 12px; box-shadow: var(--shadow); position: relative;
+      }
+      .stage .dot { width: 10px; height: 10px; border-radius: 50%; margin-bottom: 10px; }
+      .stage .s-name { font-weight: 600; font-size: 15px; }
+      .stage .s-count { font-family: "IBM Plex Mono", monospace; font-size: 26px; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+      .stage .s-desc { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+      .stage .arrow {
+        position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
+        color: var(--ink-3); font-size: 14px; z-index: 2; background: var(--bg);
+        width: 12px; text-align: center;
+      }
+      .stage:last-child .arrow { display: none; }
+
+      /* ---------- Next video ---------- */
+      .next-card {
+        background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 10px;
+        padding: 20px; display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+      }
+      .next-badge {
+        background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+        border-radius: 8px; padding: 8px 12px; white-space: nowrap; letter-spacing: .02em;
+      }
+      @media (prefers-color-scheme: dark) { .next-badge { color: #0c1a14; } }
+      .next-body { flex: 1; min-width: 240px; }
+      .next-body .kicker { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+      .next-body h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; }
+      .next-body p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+      .next-body p + p { margin-top: 4px; }
+      .next-body .step { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Controls ---------- */
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+      .search-box { flex: 1 1 220px; }
+      .search-box input {
+        width: 100%; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font: inherit; font-size: 15px;
+      }
+      .search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .controls select {
+        padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink); font: inherit; font-size: 15px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+      .chip {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 500;
+        cursor: pointer; min-height: 2.25rem;
+      }
+      .chip:hover { border-color: var(--ink-3); }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .chip .c { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; opacity: .75; margin-left: 4px; }
+      .result-count { font-size: 13.5px; color: var(--ink-3); margin: 8px 0 12px; }
+
+      /* ---------- Table ---------- */
+      .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      thead th {
+        text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+        color: var(--ink-3); font-weight: 600; padding: 12px 14px; border-bottom: 1px solid var(--line);
+        background: var(--surface-2); white-space: nowrap;
+      }
+      tbody td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      tbody tr:last-child td { border-bottom: none; }
+      td.no { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--ink-3); width: 40px; }
+      td.judul { min-width: 240px; }
+      td.judul .t { font-weight: 600; line-height: 1.35; }
+      td.judul .m { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+      td.judul .m a { color: var(--accent); font-weight: 600; text-decoration: none; }
+      td.judul .m a:hover { text-decoration: underline; }
+      .next-body a { color: var(--accent); font-weight: 600; }
+      td.date { font-family: "IBM Plex Mono", monospace; font-size: 13px; white-space: nowrap; color: var(--ink-2); }
+      td.date .d { color: var(--ink); font-weight: 500; }
+      .holiday { display: inline-block; margin-top: 4px; font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; font-weight: 600; color: var(--red); background: var(--red-soft); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+      .cp-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+      .cp {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 2px 7px;
+      }
+      .cp.none { color: var(--ink-3); font-weight: 400; }
+      .status-badge {
+        display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+        border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+      }
+      .status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+      .st-Ide { color: var(--stage-ide); background: color-mix(in srgb, var(--stage-ide) 12%, transparent); }
+      .st-Naskah { color: var(--stage-naskah); background: color-mix(in srgb, var(--stage-naskah) 12%, transparent); }
+      .st-Narasi { color: var(--stage-narasi); background: color-mix(in srgb, var(--stage-narasi) 12%, transparent); }
+      .st-Video { color: var(--stage-video); background: color-mix(in srgb, var(--stage-video) 12%, transparent); }
+      .st-Publish { color: var(--stage-publish); background: color-mix(in srgb, var(--stage-publish) 14%, transparent); }
+      .tracker { display: flex; gap: 3px; margin-top: 8px; }
+      .tracker span { height: 5px; flex: 1; border-radius: 3px; background: var(--surface-2); min-width: 14px; }
+      .tracker span.on-ide { background: var(--stage-ide); }
+      .tracker span.on-naskah { background: var(--stage-naskah); }
+      .tracker span.on-narasi { background: var(--stage-narasi); }
+      .tracker span.on-video { background: var(--stage-video); }
+      .tracker span.on-publish { background: var(--stage-publish); }
+      .detail-btn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        border-radius: 7px; padding: 5px 12px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+        white-space: nowrap;
+      }
+      .detail-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+      tr.detail-row td { background: var(--surface-2); padding: 16px; }
+      .paket { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+      .paket li { display: flex; gap: 9px; font-size: 14px; color: var(--ink-2); align-items: flex-start; }
+      .paket li .box {
+        flex: none; width: 17px; height: 17px; border: 1.5px solid var(--ink-3); border-radius: 4px; margin-top: 2px;
+      }
+      .paket li.done { color: var(--ink); }
+      .paket li.done .box { background: var(--accent); border-color: var(--accent); position: relative; }
+      .paket li.done .box::after { content: "✓"; color: #fff; font-size: 11px; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+      .empty-state { padding: 36px 20px; text-align: center; color: var(--ink-2); font-size: 15px; }
+
+      /* ---------- Format & links ---------- */
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .info-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; box-shadow: var(--shadow); }
+      .info-card h3 { margin: 0 0 12px; font-size: 15.5px; font-weight: 600; }
+      .spec-list { margin: 0; padding: 0; list-style: none; }
+      .spec-list li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
+      .spec-list li:last-child { border-bottom: none; }
+      .spec-list .k { color: var(--ink-2); }
+      .spec-list .v { font-weight: 600; text-align: right; }
+      .flow-list { margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+      .flow-list li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; align-items: flex-start; }
+      .flow-list li:last-child { border-bottom: none; }
+      .flow-list .n {
+        counter-increment: flow; flex: none; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
+        display: flex; align-items: center; justify-content: center; margin-top: 1px;
+      }
+      .flow-list .n::before { content: counter(flow); }
+      .flow-list small { display: block; color: var(--ink-2); font-size: 13px; }
+
+      .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      a.link-card {
+        display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+      }
+      a.link-card:hover { border-color: var(--accent); }
+      a.link-card .lt { font-weight: 600; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      a.link-card .lt .arr { color: var(--accent); font-weight: 700; }
+      a.link-card .ld { color: var(--ink-2); font-size: 13.5px; margin-top: 4px; }
+
+      footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .pipeline { grid-template-columns: repeat(2, 1fr); }
+        .stage .arrow { display: none; }
+        .links-grid { grid-template-columns: 1fr; }
+        .two-col { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        .wrap { padding: 20px 14px 44px; }
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .pipeline { grid-template-columns: 1fr 1fr; }
+        table, thead, tbody, tr, td { display: block; }
+        thead { display: none; }
+        tbody tr { border-bottom: 1px solid var(--line); padding: 12px 14px; }
+        tbody tr:last-child { border-bottom: none; }
+        tbody td { border: none; padding: 3px 0; }
+        td.no { width: auto; font-size: 12.5px; }
+        td.judul { min-width: 0; }
+        td.date { white-space: normal; }
+        td.date::before { content: attr(data-label) " "; font-family: "IBM Plex Sans", sans-serif; color: var(--ink-3); font-size: 12.5px; }
+        tr.detail-row { padding: 0; }
+        tr.detail-row td { padding: 12px 14px; }
+        .row-actions { margin-top: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar > div { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Dashboard Produksi Video Informatika</h1>
+        <p class="sub">Pantau seluruh proses produksi serial video Informatika kelas VII untuk channel <strong>Kelas Jauh</strong> — dari ide awal sampai publish.</p>
+        <div class="meta-row">
+          <span class="meta-chip"><strong>34</strong> video</span>
+          <span class="meta-chip">Ritme produksi <strong>3 video / minggu</strong></span>
+          <span class="meta-chip">Periode <strong>3 Des 2026 – 19 Feb 2027</strong></span>
+          <span class="meta-chip">Data per <strong>3 Desember 2026, 20.25 WIB</strong></span>
+        </div>
+      </header>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <h2>Progress keseluruhan</h2>
+          <span class="pct" id="overallPct">0%</span>
+        </div>
+        <div class="bar"><div id="overallBar" style="width:0%"></div></div>
+        <p class="progress-note" id="overallNote"></p>
+      </div>
+
+      <section>
+        <h2 class="sec-title">Tahapan produksi</h2>
+        <p class="sec-sub">Setiap video bergerak melalui lima tahap: Ide → Naskah → Narasi → Video → Publish.</p>
+        <div class="pipeline" id="pipeline"></div>
+      </section>
+
+      <section>
+        <h2 class="sec-title">Video yang sedang berjalan</h2>
+        <p class="sec-sub">Video terdepan dalam antrean produksi, beserta jadwal pembuatan berikutnya.</p>
+        <div class="next-card" id="nextCard"></div>
+      </section>
+
+      <section>
+        <h2 class="sec-title">Daftar 34 video</h2>
+        <p class="sec-sub">Klik “Paket produksi” untuk melihat isi paket yang harus disiapkan untuk setiap judul.</p>
+        <div class="controls">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Cari judul atau materi…" aria-label="Cari judul atau materi" />
+          </div>
+          <select id="cpSelect" aria-label="Filter elemen CP">
+            <option value="">Semua Elemen CP</option>
+          </select>
+        </div>
+        <div class="chips" id="statusChips" role="group" aria-label="Filter status"></div>
+        <p class="result-count" id="resultCount"></p>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Judul &amp; Materi</th>
+                <th>Elemen CP</th>
+                <th>Jadwal Pembuatan</th>
+                <th>Jadwal Publish</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="videoRows"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>Tidak ada video yang cocok dengan filter. Coba ubah kata kunci atau filter.</div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec-title">Format produksi</h2>
+        <p class="sec-sub">Standar dari master plan yang berlaku untuk semua video dalam serial ini.</p>
+        <div class="two-col">
+          <div class="info-card">
+            <h3>Spesifikasi video</h3>
+            <ul class="spec-list">
+              <li><span class="k">Durasi</span><span class="v">5–8 menit</span></li>
+              <li><span class="k">Format</span><span class="v">16:9 Full HD</span></li>
+              <li><span class="k">Gaya narasi</span><span class="v">Santai, komunikatif, natural</span></li>
+              <li><span class="k">Voice over</span><span class="v">AI TTS Bahasa Indonesia — suara Sulafat</span></li>
+              <li><span class="k">Visual</span><span class="v">Motion graphic, animasi, ilustrasi, demonstrasi</span></li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>Struktur setiap video</h3>
+            <ol class="flow-list">
+              <li><span class="n"></span><div><strong>Pembukaan</strong><small>Pertanyaan pemantik untuk menarik perhatian</small></div></li>
+              <li><span class="n"></span><div><strong>Isi</strong><small>Penjelasan konsep disertai contoh yang dekat dengan keseharian siswa</small></div></li>
+              <li><span class="n"></span><div><strong>Penutup</strong><small>Kesimpulan dan kuis singkat</small></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:12px">
+          <h3>Paket produksi per judul</h3>
+          <ul class="spec-list">
+            <li><span class="k">Judul YouTube</span><span class="v">Menarik &amp; sesuai materi</span></li>
+            <li><span class="k">Tujuan pembelajaran</span><span class="v">Sesuai elemen CP</span></li>
+            <li><span class="k">Naskah</span><span class="v">600–900 kata</span></li>
+            <li><span class="k">Naskah TTS</span><span class="v">Teroptimasi untuk AI TTS</span></li>
+            <li><span class="k">Arahan visual</span><span class="v">Per adegan</span></li>
+            <li><span class="k">Kuis</span><span class="v">3–5 pertanyaan</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="sec-title">Dokumen proyek</h2>
+        <p class="sec-sub">Sumber data dan tempat kerja serial video ini.</p>
+        <div class="links-grid">
+          <a class="link-card" href="https://docs.google.com/document/d/17x8cmFwvZkP4uYABoJAzBfyAGWYgJgCMwii4aVdluv0/edit?usp=drivesdk" target="_blank" rel="noopener">
+            <span class="lt">Master Plan <span class="arr">↗</span></span>
+            <span class="ld">Dokumen rencana serial: format produksi, pemetaan CP Fase D, dan paket produksi per judul.</span>
+          </a>
+          <a class="link-card" href="https://docs.google.com/spreadsheets/d/1g1Pd3qrPtjoYoApOQCwSI-ry90HWijoi-ET9uzDPDSc/edit?usp=drivesdk" target="_blank" rel="noopener">
+            <span class="lt">Spreadsheet Ide Video <span class="arr">↗</span></span>
+            <span class="ld">Tabel sumber berisi 34 ide video, jadwal pembuatan, jadwal publish, status, dan elemen CP.</span>
+          </a>
+          <a class="link-card" href="https://drive.google.com/drive/folders/1mPicC_Yn49bWt_VWPatJ5W1vLnkpEkPc" target="_blank" rel="noopener">
+            <span class="lt">Folder Drive Proyek <span class="arr">↗</span></span>
+            <span class="ld">Folder “Youtube automation project” — tempat master plan, spreadsheet, dan hasil produksi disimpan.</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        Dashboard ini adalah potret data per 3 Desember 2026 pukul 20.25 WIB, diambil dari spreadsheet ide video. Status berubah seiring produksi berjalan — halaman diperbarui setiap kali ada pembaruan data.
+      </footer>
+    </div>
+
+    <script>
+      var STAGES = ["Ide", "Naskah", "Narasi", "Video", "Publish"];
+      var STAGE_DESC = {
+        "Ide": "Judul & materi ditetapkan",
+        "Naskah": "Naskah 600–900 kata ditulis",
+        "Narasi": "Audio TTS Sulafat dibuat",
+        "Video": "Video dirakit & diedit",
+        "Publish": "Terbit di Kelas Jauh"
+      };
+      var STAGE_COLOR = {
+        "Ide": "var(--stage-ide)", "Naskah": "var(--stage-naskah)", "Narasi": "var(--stage-narasi)",
+        "Video": "var(--stage-video)", "Publish": "var(--stage-publish)"
+      };
+      var NEXT_STEP = {
+        "Ide": "Susun naskah 600–900 kata beserta naskah TTS dan arahan visualnya",
+        "Naskah": "Rekam narasi dengan AI TTS suara Sulafat",
+        "Narasi": "Narasi Sulafat selesai (6 menit 3 detik) — menunggu persetujuan Anjar untuk render video",
+        "Video": "Sudah di-upload ke YouTube — terjadwal publish 5 Desember 2026 pukul 07.00 WIB",
+        "Publish": "Selesai — video sudah terbit"
+      };
+      var PAKET = [
+        "Judul YouTube", "Tujuan pembelajaran", "Naskah 600–900 kata",
+        "Naskah teroptimasi AI TTS", "Arahan visual per adegan", "Kuis 3–5 pertanyaan"
+      ];
+      // Paket dianggap selesai mengikuti tahapan: Naskah -> item naskah selesai, dst.
+      var PAKET_DONE_BY_STAGE = { "Ide": 0, "Naskah": 4, "Narasi": 4, "Video": 5, "Publish": 6 };
+
+      var VIDEOS = [
+        { n: 1,  judul: "Selamat Datang di Dunia Informatika! Apa Itu Informatika?", materi: "Pengenalan Informatika", buat: "2026-12-03", publish: "2026-12-05", status: "Video", cp: [], videoNote: "video-01-v3.mp4 (26,0 MB), durasi 345,5 detik, resolusi 1920×1080 (Full HD), loudnorm −14,00 LUFS. Empat perbaikan v3: bed musik baru “Langkah Ceria”, SFX mengikuti aksi di layar, animasi anak bersepeda, dan 4 soal kuis tampil di layar akhir. Cek audio lolos — review Gemini: layak publish apa adanya. Sudah di-upload ke YouTube (ID GpbOa4mJ3vU) dengan thumbnail Canva terpasang; status video private, terjadwal publish 5 Desember 2026 pukul 07.00 WIB, dan pemrosesan YouTube masih berjalan.", yt: "https://youtu.be/GpbOa4mJ3vU", ytId: "GpbOa4mJ3vU" },
+        { n: 2,  judul: "Informatika Bukan Sekadar Belajar Komputer!", materi: "Ruang lingkup Informatika", buat: "2026-12-04", publish: "2026-12-06", status: "Narasi", cp: [] },
+        { n: 3,  judul: "Bagaimana Teknologi Mengubah Kehidupan Kita?", materi: "Informatika dalam kehidupan", buat: "2026-12-07", publish: "2026-12-09", status: "Ide", cp: [] },
+        { n: 4,  judul: "Belajar Berpikir Komputasional dengan Contoh Sederhana", materi: "Berpikir komputasional", buat: "2026-12-09", publish: "2026-12-11", status: "Ide", cp: ["BK"] },
+        { n: 5,  judul: "Dekomposisi: Memecahkan Masalah Besar Menjadi Kecil", materi: "Dekomposisi", buat: "2026-12-11", publish: "2026-12-13", status: "Ide", cp: ["BK"] },
+        { n: 6,  judul: "Pengenalan Pola: Menemukan Kesamaan dalam Masalah", materi: "Pengenalan pola", buat: "2026-12-14", publish: "2026-12-16", status: "Ide", cp: ["BK"] },
+        { n: 7,  judul: "Abstraksi: Fokus pada Hal yang Penting", materi: "Abstraksi", buat: "2026-12-16", publish: "2026-12-18", status: "Ide", cp: ["BK"] },
+        { n: 8,  judul: "Algoritma: Menyusun Langkah-Langkah Penyelesaian Masalah", materi: "Algoritma", buat: "2026-12-18", publish: "2026-12-20", status: "Ide", cp: ["BK", "AP"] },
+        { n: 9,  judul: "Membuat Algoritma dalam Kehidupan Sehari-hari", materi: "Penerapan algoritma", buat: "2026-12-21", publish: "2026-12-23", status: "Ide", cp: ["BK", "AP"] },
+        { n: 10, judul: "Mengenal Data dan Cara Mengelompokkannya", materi: "Data dan klasifikasi", buat: "2026-12-23", publish: "2026-12-25", status: "Ide", cp: ["BK", "AD"] },
+        { n: 11, judul: "Mengenal Komputer dan Cara Kerjanya", materi: "Sistem komputer", buat: "2026-12-25", publish: "2026-12-27", status: "Ide", cp: ["SK"], libur: "Hari Natal" },
+        { n: 12, judul: "Hardware: Mengenal Perangkat Keras Komputer", materi: "Perangkat keras", buat: "2026-12-28", publish: "2026-12-30", status: "Ide", cp: ["SK"] },
+        { n: 13, judul: "Software: Mengenal Perangkat Lunak Komputer", materi: "Perangkat lunak", buat: "2026-12-30", publish: "2027-01-01", status: "Ide", cp: ["SK"] },
+        { n: 14, judul: "Brainware: Siapa yang Mengoperasikan Komputer?", materi: "Pengguna komputer", buat: "2027-01-01", publish: "2027-01-03", status: "Ide", cp: ["SK"], libur: "Tahun Baru" },
+        { n: 15, judul: "Bagaimana Komputer Memproses Data?", materi: "Cara kerja sistem komputer", buat: "2027-01-04", publish: "2027-01-06", status: "Ide", cp: ["SK"] },
+        { n: 16, judul: "Mengenal Jaringan Komputer: Bagaimana Komputer Terhubung?", materi: "Jaringan komputer", buat: "2027-01-06", publish: "2027-01-08", status: "Ide", cp: ["JKI"] },
+        { n: 17, judul: "Internet: Bagaimana Informasi Bisa Sampai ke Ponsel Kita?", materi: "Internet", buat: "2027-01-08", publish: "2027-01-10", status: "Ide", cp: ["JKI"] },
+        { n: 18, judul: "Mengenal Jaringan LAN, MAN, dan WAN", materi: "Jenis jaringan", buat: "2027-01-11", publish: "2027-01-13", status: "Ide", cp: ["JKI"] },
+        { n: 19, judul: "Wi-Fi, Bluetooth, dan Kabel LAN: Apa Bedanya?", materi: "Media jaringan", buat: "2027-01-13", publish: "2027-01-15", status: "Ide", cp: ["JKI"] },
+        { n: 20, judul: "Menjelajahi Internet dengan Aman dan Cerdas", materi: "Literasi digital", buat: "2027-01-15", publish: "2027-01-17", status: "Ide", cp: ["DSI"] },
+        { n: 21, judul: "Google dan Mesin Pencari: Cara Menemukan Informasi yang Tepat", materi: "Pencarian informasi", buat: "2027-01-18", publish: "2027-01-20", status: "Ide", cp: ["TIK"] },
+        { n: 22, judul: "Mengenal Email: Cara Mengirim dan Menerima Pesan Digital", materi: "Surat elektronik", buat: "2027-01-20", publish: "2027-01-22", status: "Ide", cp: ["TIK"] },
+        { n: 23, judul: "Etika Berkomunikasi dan Berperilaku di Dunia Digital", materi: "Etika digital", buat: "2027-01-22", publish: "2027-01-24", status: "Ide", cp: ["DSI"] },
+        { n: 24, judul: "Jejak Digital: Apa yang Kita Tinggalkan di Internet?", materi: "Jejak digital", buat: "2027-01-25", publish: "2027-01-27", status: "Ide", cp: ["DSI"] },
+        { n: 25, judul: "Mengenal Microsoft Word atau Google Docs", materi: "Pengolah kata", buat: "2027-01-27", publish: "2027-01-29", status: "Ide", cp: ["TIK"] },
+        { n: 26, judul: "Membuat Dokumen yang Rapi dan Menarik", materi: "Praktik pengolah kata", buat: "2027-01-29", publish: "2027-01-31", status: "Ide", cp: ["TIK"] },
+        { n: 27, judul: "Mengenal Microsoft Excel atau Google Sheets", materi: "Pengolah angka", buat: "2027-02-01", publish: "2027-02-03", status: "Ide", cp: ["TIK", "AD"] },
+        { n: 28, judul: "Belajar Mengolah Data dengan Tabel dan Grafik", materi: "Analisis data", buat: "2027-02-03", publish: "2027-02-05", status: "Ide", cp: ["AD"] },
+        { n: 29, judul: "Mengenal Algoritma dan Pemrograman Visual", materi: "Pemrograman", buat: "2027-02-05", publish: "2027-02-07", status: "Ide", cp: ["AP"] },
+        { n: 30, judul: "Mengenal Scratch: Membuat Program Pertamamu", materi: "Scratch", buat: "2027-02-08", publish: "2027-02-10", status: "Ide", cp: ["AP"] },
+        { n: 31, judul: "Mengenal Sprite, Backdrop, dan Block pada Scratch", materi: "Antarmuka Scratch", buat: "2027-02-10", publish: "2027-02-12", status: "Ide", cp: ["AP"] },
+        { n: 32, judul: "Membuat Animasi Sederhana Menggunakan Scratch", materi: "Animasi", buat: "2027-02-12", publish: "2027-02-14", status: "Ide", cp: ["AP"] },
+        { n: 33, judul: "Membuat Game Sederhana Menggunakan Scratch", materi: "Game sederhana", buat: "2027-02-15", publish: "2027-02-17", status: "Ide", cp: ["AP"] },
+        { n: 34, judul: "Proyek Informatika: Membuat Karya Digital Kreatif", materi: "Praktik lintas bidang", buat: "2027-02-17", publish: "2027-02-19", status: "Ide", cp: ["PLB"] }
+      ];
+
+      var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      var BULAN_PANJANG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      var HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+
+      function parseDate(iso) {
+        var p = iso.split("-");
+        return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      }
+      function fmtShort(iso) {
+        var d = parseDate(iso);
+        return d.getDate() + " " + BULAN[d.getMonth()] + " " + d.getFullYear();
+      }
+      function fmtLong(iso) {
+        var d = parseDate(iso);
+        return HARI[d.getDay()] + ", " + d.getDate() + " " + BULAN_PANJANG[d.getMonth()] + " " + d.getFullYear();
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function stageIndex(status) { return STAGES.indexOf(status); }
+
+      /* ---------- Ringkasan ---------- */
+      var counts = {};
+      STAGES.forEach(function (s) { counts[s] = 0; });
+      VIDEOS.forEach(function (v) { counts[v.status]++; });
+
+      var totalSteps = VIDEOS.length * (STAGES.length - 1);
+      var doneSteps = VIDEOS.reduce(function (acc, v) { return acc + stageIndex(v.status); }, 0);
+      var overallPct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+      var published = counts["Publish"];
+      var inProgress = VIDEOS.length - counts["Ide"] - published;
+
+      var kpis = [
+        { num: VIDEOS.length, lbl: "Total video dalam serial" },
+        { num: published, lbl: "Sudah publish", accent: true },
+        { num: inProgress, lbl: "Sedang dalam proses" },
+        { num: counts["Ide"], lbl: "Masih di tahap Ide" }
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(function (k) {
+        return '<div class="kpi' + (k.accent ? " accent" : "") + '"><div class="num">' + k.num +
+          '</div><div class="lbl">' + k.lbl + "</div></div>";
+      }).join("");
+
+      document.getElementById("overallPct").textContent = overallPct + "%";
+      document.getElementById("overallBar").style.width = overallPct + "%";
+      document.getElementById("overallNote").textContent =
+        published + " dari " + VIDEOS.length + " video sudah terbit. " +
+        (counts["Ide"] === VIDEOS.length
+          ? "Seluruh video masih di tahap Ide — produksi dimulai dari video nomor 1 sesuai jadwal pembuatan."
+          : doneSteps + " dari " + totalSteps + " langkah tahapan telah diselesaikan di seluruh serial.");
+
+      /* ---------- Pipeline ---------- */
+      document.getElementById("pipeline").innerHTML = STAGES.map(function (s, i) {
+        return '<div class="stage"><span class="arrow">→</span>' +
+          '<div class="dot" style="background:' + STAGE_COLOR[s] + '"></div>' +
+          '<div class="s-name">' + (i + 1) + ". " + s + "</div>" +
+          '<div class="s-count">' + counts[s] + "</div>" +
+          '<div class="s-desc">' + STAGE_DESC[s] + "</div></div>";
+      }).join("");
+
+      /* ---------- Video berikutnya ---------- */
+      var next = null, upcoming = null, rendered = null;
+      for (var i = 0; i < VIDEOS.length; i++) {
+        if (VIDEOS[i].status === "Video" && !rendered) { rendered = VIDEOS[i]; }
+        if (stageIndex(VIDEOS[i].status) < stageIndex("Video")) {
+          if (!next) { next = VIDEOS[i]; }
+          else if (!upcoming) { upcoming = VIDEOS[i]; }
+        }
+      }
+      var nextCard = document.getElementById("nextCard");
+      if (next) {
+        var nextHtml =
+          '<div class="next-badge">VIDEO #' + next.n + "</div>" +
+          '<div class="next-body"><div class="kicker">Video berikutnya</div>' +
+          "<h3>" + esc(next.judul) + "</h3>" +
+          "<p>Materi: " + esc(next.materi) + " · Status saat ini: <strong>" + next.status + "</strong></p>";
+        nextHtml +=
+          "<p>Jadwal pembuatan: <strong>" + fmtLong(next.buat) + "</strong> · Target publish: <strong>" + fmtLong(next.publish) + "</strong></p>" +
+          '<p>Langkah berikutnya: <span class="step">' + NEXT_STEP[next.status] + ".</span></p>";
+        if (rendered) {
+          nextHtml += "<p><strong>Video #" + rendered.n + " — " + esc(rendered.judul) + "</strong> sudah di-upload ke YouTube" +
+            (rendered.yt ? ' (<a href="' + rendered.yt + '" target="_blank" rel="noopener">' + esc(rendered.ytId || rendered.yt) + "</a>)" : "") +
+            " dengan thumbnail Canva terpasang. Status video <strong>private</strong>, terjadwal publish <strong>" + fmtLong(rendered.publish) + " pukul 07.00 WIB</strong>, dan pemrosesan YouTube masih berjalan. Status tetap <strong>Video</strong> sampai benar-benar tayang pada 5 Desember 2026.</p>";
+        }
+        if (upcoming) {
+          nextHtml += "<p>Pembuatan berikutnya: <strong>Video #" + upcoming.n + " — " + esc(upcoming.judul) + "</strong> pada <strong>" + fmtLong(upcoming.buat) + "</strong>.</p>";
+        }
+        nextHtml += "</div>";
+        nextCard.innerHTML = nextHtml;
+      } else {
+        nextCard.innerHTML = '<div class="next-body"><h3>Semua video sudah publish 🎉</h3><p>Serial 34 video Informatika kelas VII telah selesai seluruhnya.</p></div>';
+      }
+
+      /* ---------- Filter & tabel ---------- */
+      var cpSet = {};
+      VIDEOS.forEach(function (v) { v.cp.forEach(function (c) { cpSet[c] = true; }); });
+      var cpSelect = document.getElementById("cpSelect");
+      Object.keys(cpSet).sort().forEach(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c; opt.textContent = "Elemen CP: " + c;
+        cpSelect.appendChild(opt);
+      });
+      var optNone = document.createElement("option");
+      optNone.value = "__none"; optNone.textContent = "Tanpa Elemen CP";
+      cpSelect.appendChild(optNone);
+
+      var activeStatus = "";
+      var chipsEl = document.getElementById("statusChips");
+      var chipDefs = [{ v: "", label: "Semua" }].concat(STAGES.map(function (s) { return { v: s, label: s }; }));
+      chipsEl.innerHTML = chipDefs.map(function (d) {
+        var c = d.v === "" ? VIDEOS.length : counts[d.v];
+        return '<button type="button" class="chip" data-status="' + d.v + '" aria-pressed="' + (d.v === "" ? "true" : "false") + '">' +
+          d.label + '<span class="c">' + c + "</span></button>";
+      }).join("");
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".chip");
+        if (!btn) return;
+        activeStatus = btn.getAttribute("data-status");
+        var all = chipsEl.querySelectorAll(".chip");
+        for (var j = 0; j < all.length; j++) {
+          all[j].setAttribute("aria-pressed", all[j] === btn ? "true" : "false");
+        }
+        renderRows();
+      });
+
+      var openDetail = {};
+      function trackerHtml(v) {
+        var idx = stageIndex(v.status);
+        var html = '<div class="tracker" aria-hidden="true">';
+        for (var k = 0; k < STAGES.length; k++) {
+          html += "<span" + (k <= idx ? ' class="on-' + STAGES[k].toLowerCase() + '"' : "") + "></span>";
+        }
+        return html + "</div>";
+      }
+      function detailHtml(v) {
+        var done = PAKET_DONE_BY_STAGE[v.status];
+        var items = PAKET.map(function (p, idx) {
+          return '<li class="' + (idx < done ? "done" : "") + '"><span class="box"></span><span>' + p + "</span></li>";
+        }).join("");
+        var html = '<ul class="paket">' + items + "</ul>";
+        if (v.videoNote) {
+          html += '<p style="margin:14px 0 0;font-size:14px;color:var(--ink-2)"><strong style="color:var(--ink)">Catatan produksi:</strong> ' + esc(v.videoNote) + "</p>";
+        }
+        return html;
+      }
+
+      var rowsEl = document.getElementById("videoRows");
+      var emptyEl = document.getElementById("emptyState");
+      var countEl = document.getElementById("resultCount");
+      var searchEl = document.getElementById("searchInput");
+
+      function renderRows() {
+        var q = searchEl.value.trim().toLowerCase();
+        var cpFilter = cpSelect.value;
+        var shown = VIDEOS.filter(function (v) {
+          if (activeStatus && v.status !== activeStatus) return false;
+          if (cpFilter === "__none" && v.cp.length > 0) return false;
+          if (cpFilter && cpFilter !== "__none" && v.cp.indexOf(cpFilter) === -1) return false;
+          if (q && (v.judul + " " + v.materi).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        var html = "";
+        shown.forEach(function (v) {
+          var cpHtml = v.cp.length
+            ? v.cp.map(function (c) { return '<span class="cp">' + c + "</span>"; }).join("")
+            : '<span class="cp none">—</span>';
+          html += "<tr>" +
+            '<td class="no">' + v.n + "</td>" +
+            '<td class="judul"><div class="t">' + esc(v.judul) + '</div><div class="m">' + esc(v.materi) + "</div>" +
+              (v.yt ? '<div class="m">YouTube: <a href="' + v.yt + '" target="_blank" rel="noopener">' + v.yt + '</a> · private, terjadwal publish 5 Des 2026 pukul 07.00 WIB</div>' : "") + "</td>" +
+            '<td><div class="cp-tags">' + cpHtml + "</div></td>" +
+            '<td class="date" data-label="Buat:"><span class="d">' + fmtShort(v.buat) + "</span>" +
+              (v.libur ? '<br><span class="holiday">Jatuh pada ' + v.libur + "</span>" : "") + "</td>" +
+            '<td class="date" data-label="Publish:"><span class="d">' + fmtShort(v.publish) + "</span></td>" +
+            '<td><span class="status-badge st-' + v.status + '">' + v.status + "</span>" + trackerHtml(v) + "</td>" +
+            '<td class="row-actions"><button type="button" class="detail-btn" data-n="' + v.n + '" aria-expanded="' + (openDetail[v.n] ? "true" : "false") + '">' +
+              (openDetail[v.n] ? "Tutup paket" : "Paket produksi") + "</button></td>" +
+            "</tr>";
+          if (openDetail[v.n]) {
+            html += '<tr class="detail-row"><td colspan="7">' + detailHtml(v) + "</td></tr>";
+          }
+        });
+        rowsEl.innerHTML = html;
+        emptyEl.hidden = shown.length > 0;
+        countEl.textContent = "Menampilkan " + shown.length + " dari " + VIDEOS.length + " video";
+      }
+
+      rowsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".detail-btn");
+        if (!btn) return;
+        var n = parseInt(btn.getAttribute("data-n"), 10);
+        openDetail[n] = !openDetail[n];
+        renderRows();
+      });
+      searchEl.addEventListener("input", renderRows);
+      cpSelect.addEventListener("change", renderRows);
+      renderRows();
+    </script>
+  </body>
+</html>
