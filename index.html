@@ -295,9 +295,9 @@
         <p class="sub">Pantau seluruh proses produksi serial video Informatika kelas VII untuk channel <strong>Kelas Jauh</strong> — dari ide awal sampai publish.</p>
         <div class="meta-row">
           <span class="meta-chip"><strong>35</strong> video</span>
-          <span class="meta-chip">Ritme produksi <strong>3 video / minggu</strong></span>
-          <span class="meta-chip">Periode <strong>3 Des 2026 – 21 Feb 2027</strong></span>
-          <span class="meta-chip">Data per <strong>5 Desember 2026, 07.30 WIB</strong></span>
+          <span class="meta-chip">Ritme produksi <strong>5 video / minggu</strong></span>
+          <span class="meta-chip">Periode <strong>3 Des 2026 – 22 Jan 2027</strong></span>
+          <span class="meta-chip">Data per <strong>5 Desember 2026, 07.55 WIB</strong></span>
         </div>
       </header>
 
@@ -412,7 +412,7 @@
       </section>
 
       <footer>
-        Dashboard ini adalah potret data per 5 Desember 2026 pukul 07.30 WIB, diambil dari spreadsheet ide video. Status berubah seiring produksi berjalan — halaman diperbarui setiap kali ada pembaruan data.
+        Dashboard ini adalah potret data per 5 Desember 2026 pukul 07.55 WIB, diambil dari spreadsheet ide video. Status berubah seiring produksi berjalan — halaman diperbarui setiap kali ada pembaruan data.
       </footer>
     </div>
 
@@ -446,39 +446,39 @@
       var VIDEOS = [
         { n: 1,  judul: "Selamat Datang di Dunia Informatika! Apa Itu Informatika?", materi: "Pengenalan Informatika", buat: "2026-12-03", publish: "2026-12-05", status: "Publish", cp: [], videoNote: "video-01-v3.mp4 (26,0 MB), durasi 345,5 detik, resolusi 1920×1080 (Full HD), loudnorm −14,00 LUFS. Empat perbaikan v3: bed musik baru “Langkah Ceria”, SFX mengikuti aksi di layar, animasi anak bersepeda, dan 4 soal kuis tampil di layar akhir. Cek audio lolos — review Gemini: layak publish apa adanya. Sudah publish di YouTube (ID GpbOa4mJ3vU) dengan thumbnail Canva terpasang — tayang sejak 5 Desember 2026 pukul 07.00 WIB.", yt: "https://youtu.be/GpbOa4mJ3vU", ytId: "GpbOa4mJ3vU", ytNote: "sudah tayang sejak 5 Des 2026 pukul 07.00 WIB" },
         { n: 2,  judul: "Informatika Bukan Sekadar Belajar Komputer!", materi: "Ruang lingkup Informatika", buat: "2026-12-04", publish: "2026-12-06", status: "Video", cp: [], videoNote: "Selesai dirender: durasi 6 menit 11 detik (370,75 detik, termasuk intro channel 8 detik di awal), ukuran 32,7 MB, loudnorm −14,07 LUFS. Review audio Gemini: “Publish”. Sudah diarsipkan ke Google Drive. Sudah di-upload ke YouTube (ID EwIW5JTQGzg) sebagai video private dengan thumbnail terpasang, terjadwal publish 6 Desember 2026 pukul 07.00 WIB.", yt: "https://youtu.be/EwIW5JTQGzg", ytId: "EwIW5JTQGzg", ytNote: "private, terjadwal publish 6 Des 2026 pukul 07.00 WIB" },
-        { n: 3,  judul: "Bagaimana Teknologi Mengubah Kehidupan Kita?", materi: "Informatika dalam kehidupan", buat: "2026-12-07", publish: "2026-12-09", status: "Ide", cp: [], vo: "Puck" },
-        { n: 4,  judul: "Belajar Berpikir Komputasional dengan Contoh Sederhana", materi: "Berpikir komputasional", buat: "2026-12-09", publish: "2026-12-11", status: "Ide", cp: ["BK"] },
-        { n: 5,  judul: "Dekomposisi: Memecahkan Masalah Besar Menjadi Kecil", materi: "Dekomposisi", buat: "2026-12-11", publish: "2026-12-13", status: "Ide", cp: ["BK"] },
-        { n: 6,  judul: "Pengenalan Pola: Menemukan Kesamaan dalam Masalah", materi: "Pengenalan pola", buat: "2026-12-14", publish: "2026-12-16", status: "Ide", cp: ["BK"] },
-        { n: 7,  judul: "Abstraksi: Fokus pada Hal yang Penting", materi: "Abstraksi", buat: "2026-12-16", publish: "2026-12-18", status: "Ide", cp: ["BK"] },
-        { n: 8,  judul: "Algoritma: Menyusun Langkah-Langkah Penyelesaian Masalah", materi: "Algoritma", buat: "2026-12-18", publish: "2026-12-20", status: "Ide", cp: ["BK", "AP"] },
-        { n: 9,  judul: "Membuat Algoritma dalam Kehidupan Sehari-hari", materi: "Penerapan algoritma", buat: "2026-12-21", publish: "2026-12-23", status: "Ide", cp: ["BK", "AP"] },
-        { n: 10, judul: "Mengenal Data dan Cara Mengelompokkannya", materi: "Data dan klasifikasi", buat: "2026-12-23", publish: "2026-12-25", status: "Ide", cp: ["BK", "AD"] },
-        { n: 11, judul: "Mengenal Komputer dan Cara Kerjanya", materi: "Sistem komputer", buat: "2026-12-25", publish: "2026-12-27", status: "Ide", cp: ["SK"], libur: "Hari Natal" },
-        { n: 12, judul: "Hardware: Mengenal Perangkat Keras Komputer", materi: "Perangkat keras", buat: "2026-12-28", publish: "2026-12-30", status: "Ide", cp: ["SK"] },
-        { n: 13, judul: "Software: Mengenal Perangkat Lunak Komputer", materi: "Perangkat lunak", buat: "2026-12-30", publish: "2027-01-01", status: "Ide", cp: ["SK"] },
-        { n: 14, judul: "Brainware: Siapa yang Mengoperasikan Komputer?", materi: "Pengguna komputer", buat: "2027-01-01", publish: "2027-01-03", status: "Ide", cp: ["SK"], libur: "Tahun Baru" },
-        { n: 15, judul: "Bagaimana Komputer Memproses Data?", materi: "Cara kerja sistem komputer", buat: "2027-01-04", publish: "2027-01-06", status: "Ide", cp: ["SK"] },
-        { n: 16, judul: "Mengenal Jaringan Komputer: Bagaimana Komputer Terhubung?", materi: "Jaringan komputer", buat: "2027-01-06", publish: "2027-01-08", status: "Ide", cp: ["JKI"] },
-        { n: 17, judul: "Internet: Bagaimana Informasi Bisa Sampai ke Ponsel Kita?", materi: "Internet", buat: "2027-01-08", publish: "2027-01-10", status: "Ide", cp: ["JKI"] },
-        { n: 18, judul: "Mengenal Jaringan LAN, MAN, dan WAN", materi: "Jenis jaringan", buat: "2027-01-11", publish: "2027-01-13", status: "Ide", cp: ["JKI"] },
-        { n: 19, judul: "Wi-Fi, Bluetooth, dan Kabel LAN: Apa Bedanya?", materi: "Media jaringan", buat: "2027-01-13", publish: "2027-01-15", status: "Ide", cp: ["JKI"] },
-        { n: 20, judul: "Menjelajahi Internet dengan Aman dan Cerdas", materi: "Literasi digital", buat: "2027-01-15", publish: "2027-01-17", status: "Ide", cp: ["DSI"] },
-        { n: 21, judul: "Google dan Mesin Pencari: Cara Menemukan Informasi yang Tepat", materi: "Pencarian informasi", buat: "2027-01-18", publish: "2027-01-20", status: "Ide", cp: ["TIK"] },
-        { n: 22, judul: "Mengenal Email: Cara Mengirim dan Menerima Pesan Digital", materi: "Surat elektronik", buat: "2027-01-20", publish: "2027-01-22", status: "Ide", cp: ["TIK"] },
-        { n: 23, judul: "Etika Berkomunikasi dan Berperilaku di Dunia Digital", materi: "Etika digital", buat: "2027-01-22", publish: "2027-01-24", status: "Ide", cp: ["DSI"] },
-        { n: 24, judul: "Jejak Digital: Apa yang Kita Tinggalkan di Internet?", materi: "Jejak digital", buat: "2027-01-25", publish: "2027-01-27", status: "Ide", cp: ["DSI"] },
-        { n: 25, judul: "Mengenal Microsoft Word atau Google Docs", materi: "Pengolah kata", buat: "2027-01-27", publish: "2027-01-29", status: "Ide", cp: ["TIK"] },
-        { n: 26, judul: "Membuat Dokumen yang Rapi dan Menarik", materi: "Praktik pengolah kata", buat: "2027-01-29", publish: "2027-01-31", status: "Ide", cp: ["TIK"] },
-        { n: 27, judul: "Mengenal Microsoft Excel atau Google Sheets", materi: "Pengolah angka", buat: "2027-02-01", publish: "2027-02-03", status: "Ide", cp: ["TIK", "AD"] },
-        { n: 28, judul: "Belajar Mengolah Data dengan Tabel dan Grafik", materi: "Analisis data", buat: "2027-02-03", publish: "2027-02-05", status: "Ide", cp: ["AD"] },
-        { n: 29, judul: "Mengenal Algoritma dan Pemrograman Visual", materi: "Pemrograman", buat: "2027-02-05", publish: "2027-02-07", status: "Ide", cp: ["AP"] },
-        { n: 30, judul: "Mengenal Scratch: Membuat Program Pertamamu", materi: "Scratch", buat: "2027-02-08", publish: "2027-02-10", status: "Ide", cp: ["AP"] },
-        { n: 31, judul: "Mengenal Sprite, Backdrop, dan Block pada Scratch", materi: "Antarmuka Scratch", buat: "2027-02-10", publish: "2027-02-12", status: "Ide", cp: ["AP"] },
-        { n: 32, judul: "Membuat Animasi Sederhana Menggunakan Scratch", materi: "Animasi", buat: "2027-02-12", publish: "2027-02-14", status: "Ide", cp: ["AP"] },
-        { n: 33, judul: "Membuat Game Sederhana Menggunakan Scratch", materi: "Game sederhana", buat: "2027-02-15", publish: "2027-02-17", status: "Ide", cp: ["AP"] },
-        { n: 34, judul: "Proyek Informatika: Membuat Karya Digital Kreatif", materi: "Praktik lintas bidang", buat: "2027-02-17", publish: "2027-02-19", status: "Ide", cp: ["PLB"] },
-        { n: 35, judul: "Sistem Bilangan Komputer: Cara Mengubah Biner ke Desimal dan Sebaliknya!", materi: "Sistem Bilangan Komputer", buat: "2027-02-19", publish: "2027-02-21", status: "Ide", cp: ["SK"], vo: "Sulafat" }
+        { n: 3,  judul: "Bagaimana Teknologi Mengubah Kehidupan Kita?", materi: "Informatika dalam kehidupan", buat: "2026-12-07", publish: "2026-12-09", status: "Narasi", cp: [], vo: "Puck" },
+        { n: 4,  judul: "Belajar Berpikir Komputasional dengan Contoh Sederhana", materi: "Berpikir komputasional", buat: "2026-12-08", publish: "2026-12-10", status: "Ide", cp: ["BK"] },
+        { n: 5,  judul: "Dekomposisi: Memecahkan Masalah Besar Menjadi Kecil", materi: "Dekomposisi", buat: "2026-12-09", publish: "2026-12-11", status: "Ide", cp: ["BK"] },
+        { n: 6,  judul: "Pengenalan Pola: Menemukan Kesamaan dalam Masalah", materi: "Pengenalan pola", buat: "2026-12-10", publish: "2026-12-12", status: "Ide", cp: ["BK"] },
+        { n: 7,  judul: "Abstraksi: Fokus pada Hal yang Penting", materi: "Abstraksi", buat: "2026-12-11", publish: "2026-12-13", status: "Ide", cp: ["BK"] },
+        { n: 8,  judul: "Algoritma: Menyusun Langkah-Langkah Penyelesaian Masalah", materi: "Algoritma", buat: "2026-12-14", publish: "2026-12-16", status: "Ide", cp: ["BK", "AP"] },
+        { n: 9,  judul: "Membuat Algoritma dalam Kehidupan Sehari-hari", materi: "Penerapan algoritma", buat: "2026-12-15", publish: "2026-12-17", status: "Ide", cp: ["BK", "AP"] },
+        { n: 10, judul: "Mengenal Data dan Cara Mengelompokkannya", materi: "Data dan klasifikasi", buat: "2026-12-16", publish: "2026-12-18", status: "Ide", cp: ["BK", "AD"] },
+        { n: 11, judul: "Mengenal Komputer dan Cara Kerjanya", materi: "Sistem komputer", buat: "2026-12-17", publish: "2026-12-19", status: "Ide", cp: ["SK"] },
+        { n: 12, judul: "Hardware: Mengenal Perangkat Keras Komputer", materi: "Perangkat keras", buat: "2026-12-18", publish: "2026-12-20", status: "Ide", cp: ["SK"] },
+        { n: 13, judul: "Software: Mengenal Perangkat Lunak Komputer", materi: "Perangkat lunak", buat: "2026-12-21", publish: "2026-12-23", status: "Ide", cp: ["SK"] },
+        { n: 14, judul: "Brainware: Siapa yang Mengoperasikan Komputer?", materi: "Pengguna komputer", buat: "2026-12-22", publish: "2026-12-24", status: "Ide", cp: ["SK"] },
+        { n: 15, judul: "Bagaimana Komputer Memproses Data?", materi: "Cara kerja sistem komputer", buat: "2026-12-23", publish: "2026-12-25", status: "Ide", cp: ["SK"] },
+        { n: 16, judul: "Mengenal Jaringan Komputer: Bagaimana Komputer Terhubung?", materi: "Jaringan komputer", buat: "2026-12-24", publish: "2026-12-26", status: "Ide", cp: ["JKI"] },
+        { n: 17, judul: "Internet: Bagaimana Informasi Bisa Sampai ke Ponsel Kita?", materi: "Internet", buat: "2026-12-25", publish: "2026-12-27", status: "Ide", cp: ["JKI"], libur: "Hari Natal" },
+        { n: 18, judul: "Mengenal Jaringan LAN, MAN, dan WAN", materi: "Jenis jaringan", buat: "2026-12-28", publish: "2026-12-30", status: "Ide", cp: ["JKI"] },
+        { n: 19, judul: "Wi-Fi, Bluetooth, dan Kabel LAN: Apa Bedanya?", materi: "Media jaringan", buat: "2026-12-29", publish: "2026-12-31", status: "Ide", cp: ["JKI"] },
+        { n: 20, judul: "Menjelajahi Internet dengan Aman dan Cerdas", materi: "Literasi digital", buat: "2026-12-30", publish: "2027-01-01", status: "Ide", cp: ["DSI"] },
+        { n: 21, judul: "Google dan Mesin Pencari: Cara Menemukan Informasi yang Tepat", materi: "Pencarian informasi", buat: "2026-12-31", publish: "2027-01-02", status: "Ide", cp: ["TIK"] },
+        { n: 22, judul: "Mengenal Email: Cara Mengirim dan Menerima Pesan Digital", materi: "Surat elektronik", buat: "2027-01-01", publish: "2027-01-03", status: "Ide", cp: ["TIK"], libur: "Tahun Baru" },
+        { n: 23, judul: "Etika Berkomunikasi dan Berperilaku di Dunia Digital", materi: "Etika digital", buat: "2027-01-04", publish: "2027-01-06", status: "Ide", cp: ["DSI"] },
+        { n: 24, judul: "Jejak Digital: Apa yang Kita Tinggalkan di Internet?", materi: "Jejak digital", buat: "2027-01-05", publish: "2027-01-07", status: "Ide", cp: ["DSI"] },
+        { n: 25, judul: "Mengenal Microsoft Word atau Google Docs", materi: "Pengolah kata", buat: "2027-01-06", publish: "2027-01-08", status: "Ide", cp: ["TIK"] },
+        { n: 26, judul: "Membuat Dokumen yang Rapi dan Menarik", materi: "Praktik pengolah kata", buat: "2027-01-07", publish: "2027-01-09", status: "Ide", cp: ["TIK"] },
+        { n: 27, judul: "Mengenal Microsoft Excel atau Google Sheets", materi: "Pengolah angka", buat: "2027-01-08", publish: "2027-01-10", status: "Ide", cp: ["TIK", "AD"] },
+        { n: 28, judul: "Belajar Mengolah Data dengan Tabel dan Grafik", materi: "Analisis data", buat: "2027-01-11", publish: "2027-01-13", status: "Ide", cp: ["AD"] },
+        { n: 29, judul: "Mengenal Algoritma dan Pemrograman Visual", materi: "Pemrograman", buat: "2027-01-12", publish: "2027-01-14", status: "Ide", cp: ["AP"] },
+        { n: 30, judul: "Mengenal Scratch: Membuat Program Pertamamu", materi: "Scratch", buat: "2027-01-13", publish: "2027-01-15", status: "Ide", cp: ["AP"] },
+        { n: 31, judul: "Mengenal Sprite, Backdrop, dan Block pada Scratch", materi: "Antarmuka Scratch", buat: "2027-01-14", publish: "2027-01-16", status: "Ide", cp: ["AP"] },
+        { n: 32, judul: "Membuat Animasi Sederhana Menggunakan Scratch", materi: "Animasi", buat: "2027-01-15", publish: "2027-01-17", status: "Ide", cp: ["AP"] },
+        { n: 33, judul: "Membuat Game Sederhana Menggunakan Scratch", materi: "Game sederhana", buat: "2027-01-18", publish: "2027-01-20", status: "Ide", cp: ["AP"] },
+        { n: 34, judul: "Proyek Informatika: Membuat Karya Digital Kreatif", materi: "Praktik lintas bidang", buat: "2027-01-19", publish: "2027-01-21", status: "Ide", cp: ["PLB"] },
+        { n: 35, judul: "Sistem Bilangan Komputer: Cara Mengubah Biner ke Desimal dan Sebaliknya!", materi: "Sistem Bilangan Komputer", buat: "2027-01-20", publish: "2027-01-22", status: "Ide", cp: ["SK"], vo: "Sulafat" }
       ];
 
       var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
